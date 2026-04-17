@@ -106,7 +106,7 @@ function AssistantMessage({ content, isStreaming }: { content: string; isStreami
   );
 }
 
-export default function Chat() {
+export default function Chat({ token }: { token: string }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -129,7 +129,10 @@ export default function Chat() {
     try {
       const res = await fetch('http://localhost:4000/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
         body: JSON.stringify({ message: userMessage }),
       });
 

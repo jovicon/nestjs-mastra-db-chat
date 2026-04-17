@@ -1,11 +1,13 @@
-import { Controller, Post, Body, Res } from '@nestjs/common';
+import { Controller, Post, Body, Res, UseGuards } from '@nestjs/common';
 import { Response } from 'express';
 import { ChatService } from './chat.service';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller('api/chat')
 export class ChatController {
   constructor(private chatService: ChatService) {}
 
+  @UseGuards(JwtAuthGuard)
   @Post()
   async chat(@Body('message') message: string, @Res() res: Response) {
     res.setHeader('Content-Type', 'text/event-stream');
